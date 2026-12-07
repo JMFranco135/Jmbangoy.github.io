@@ -23,7 +23,7 @@ header{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;justify-conte
 header .n{font:600 1.3rem var(--serif);text-decoration:none}
 nav{display:flex;gap:1.3rem;font-size:.92rem}nav a{text-decoration:none;color:var(--muted)}nav a:hover{color:var(--ink)}
 .wrap{position:relative;z-index:1;max-width:70rem;margin:0 auto;padding:0 1.5rem}
-.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:7rem 0 4rem}
+.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:7rem 1.5rem 4rem}
 .hero small{color:var(--muted);letter-spacing:.05em}
 h1{font:500 clamp(3.2rem,10vw,8.4rem)/.94 var(--serif);letter-spacing:-.02em;margin:.7rem 0 1.6rem;color:var(--a);max-width:7.2em}
 .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em}.w>i{display:inline-block;font-style:normal;transform:translateY(105%);animation:up .9s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:calc(var(--k)*.09s + .2s)}
@@ -33,6 +33,20 @@ h1{font:500 clamp(3.2rem,10vw,8.4rem)/.94 var(--serif);letter-spacing:-.02em;mar
 .btn{display:inline-block;padding:.85rem 1.4rem;border:1px solid var(--ink);border-radius:999px;text-decoration:none;font-weight:600;transition:transform .2s,background .2s}
 .btn.p{background:var(--a);border-color:var(--a);color:#0B0C10}.btn:hover{transform:translateY(-3px)}
 .hint{margin-top:2.5rem;color:var(--muted);font-size:.85rem}
+.hero-copy{min-width:0}
+.vsl{position:relative;margin:2.2rem 0 0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#000;box-shadow:0 30px 80px -30px rgba(255,122,47,.28)}
+.vsl video{display:block;width:100%;aspect-ratio:16/9;background:#000}
+.vsl-play{position:absolute;inset:0;display:grid;place-items:center;border:0;padding:0;cursor:pointer;background:linear-gradient(180deg,rgba(11,12,16,0) 55%,rgba(11,12,16,.55));transition:opacity .3s}
+.vsl-play span{display:grid;place-items:center;width:4.6rem;height:4.6rem;border-radius:50%;background:var(--a);color:#0B0C10;transition:transform .2s}
+.vsl-play:hover span{transform:scale(1.08)}
+.vsl-play svg{width:1.7rem;height:1.7rem;margin-left:.2rem;fill:currentColor}
+.vsl.playing .vsl-play{opacity:0;pointer-events:none}
+.vsl-cap{display:flex;justify-content:space-between;gap:1rem;margin-top:.7rem;color:var(--muted);font-size:.82rem;letter-spacing:.04em}
+@media (min-width:1040px){
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:3rem;align-items:center}
+.hero h1{font-size:clamp(3rem,5.6vw,5.6rem);max-width:none}
+.vsl-wrap .vsl{margin-top:0}
+}
 .mq{position:relative;z-index:1;overflow:hidden;border-block:1px solid var(--line);background:rgba(11,12,16,.6);backdrop-filter:blur(8px);-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
 .mq div{display:flex;width:max-content;animation:mq 30s linear infinite}
 .mq span{font:500 1.9rem var(--serif);padding:1rem 2rem;white-space:nowrap}.mq span::after{content:"\2726";color:var(--a);margin-left:3rem;font-size:1rem}
@@ -86,10 +100,19 @@ footer{position:relative;z-index:1;padding:2rem 0 3rem;border-top:1px solid var(
 <header><a class="n" href="#top">John Michael Bangoy</a><nav aria-label="Sections"><a href="#about">About</a><a href="#build">Services</a><a href="#projects">Projects</a><a href="#work">Experience</a><a href="#reviews">Reviews</a><a href="#tools">Toolbox</a><a href="#contact">Contact</a></nav></header>
 <main id="top">
 <div class="wrap hero">
+  <div class="hero-copy">
   <small>GHL Specialist &amp; AI Automations / Davao City, Philippines</small>
   <h1>Smarter systems. More freedom.</h1>
   <p class="lede">I build CRM systems, workflows and AI automations to grow your business, using n8n, GoHighLevel, Claude Code and Zapier.</p>
   <div class="cta"><a class="btn p" href="mailto:Jmbangoy.work@gmail.com">Email me</a><a class="btn" href="#work">See my experience</a></div>
+  </div>
+  <div class="vsl-wrap">
+    <div class="vsl" id="vsl">
+      <video controls playsinline preload="metadata" poster="vsl-poster.jpg" src="vsl.mp4" aria-label="Intro video: how JM builds GoHighLevel systems and automations"></video>
+      <button class="vsl-play" type="button" aria-label="Play intro video"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></button>
+    </div>
+    <div class="vsl-cap"><span>Watch: what I do for clients</span><span>0:53</span></div>
+  </div>
 </div>
 <div class="mq" aria-hidden="true"><div><span>GoHighLevel</span><span>n8n</span><span>Zapier</span><span>Make</span><span>Claude Code</span><span>Copilot</span><span>HubSpot</span><span>GoHighLevel</span><span>n8n</span><span>Zapier</span><span>Make</span><span>Claude Code</span><span>Copilot</span><span>HubSpot</span></div></div>
 
@@ -214,5 +237,13 @@ if(rm){draw(0)}else{(function loop(n){draw(n/1000);requestAnimationFrame(loop)})
 })();
 </script>
     <script src="chat-widget.js" data-endpoint="https://portfolio-chatbot.jmbangoy.workers.dev" defer></script>
+<script>
+(function(){var box=document.getElementById('vsl');if(!box)return;var v=box.querySelector('video'),b=box.querySelector('.vsl-play');
+b.addEventListener('click',function(){v.play().catch(function(){});});
+v.addEventListener('play',function(){box.classList.add('playing')});
+v.addEventListener('pause',function(){if(v.currentTime===0||v.ended)box.classList.remove('playing')});
+v.addEventListener('ended',function(){box.classList.remove('playing')});
+})();
+</script>
 </body>
 </html>
